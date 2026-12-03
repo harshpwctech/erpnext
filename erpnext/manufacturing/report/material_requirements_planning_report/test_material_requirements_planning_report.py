@@ -1065,6 +1065,23 @@ class TestMaterialRequirementsPlanningReport(ERPNextTestSuite):
 		rows = get_mrp_rows(frappe.get_doc("Master Production Schedule", plan.mps))
 		self.assertEqual(rows[plan.rm_item].required_qty, 6)
 
+	def test_manufacture_material_request_does_not_zero_bom_explosion(self):
+		from erpnext.stock.doctype.material_request.test_material_request import make_material_request as create_mr
+
+		plan = make_mrp_plan(self, planned_qty=10, rm_qty=2)
+		create_mr(
+			item_code=plan.fg_item,
+			qty=10,
+			warehouse=WAREHOUSE,
+			company=COMPANY,
+			material_request_type="Manufacture",
+		)
+
+		rows = get_mrp_rows(frappe.get_doc("Master Production Schedule", plan.mps))
+		self.assertEqual(rows[plan.fg_item].required_qty, 0)
+		self.assertEqual(rows[plan.rm_item].planned_qty, 20)
+		self.assertEqual(rows[plan.rm_item].required_qty, 20)
+
 	def test_mps_is_carried_through_buying_documents(self):
 		from erpnext.buying.doctype.request_for_quotation.request_for_quotation import (
 			make_supplier_quotation_from_rfq,

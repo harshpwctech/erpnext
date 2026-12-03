@@ -550,7 +550,7 @@ class MaterialRequirementsPlanningReport:
 				self.update_rm_details(
 					rm_details.raw_materials,
 					row.release_date,
-					row.required_qty,
+					row.qty_for_bom,
 					rm_details.bom_no,
 					data,
 					row.get("warehouse") or row.get("parent_warehouse"),
@@ -633,6 +633,9 @@ class MaterialRequirementsPlanningReport:
 		self.add_bin_details(row)
 		self.add_po_details(row)
 		self.add_wo_details(row)
+		# BOM explosion must use qty after stock/PO/WO, not after indented netting.
+		# An open Manufacture MR covers the FG but components are still required.
+		row.qty_for_bom = flt(row.required_qty)
 		self.add_indented_details(row)
 		row.pop("demand_parts", None)
 
@@ -880,7 +883,7 @@ class MaterialRequirementsPlanningReport:
 				self.update_rm_details(
 					material.raw_materials,
 					row.release_date,
-					row.required_qty,
+					row.qty_for_bom,
 					material.bom_no,
 					data,
 					warehouse,
