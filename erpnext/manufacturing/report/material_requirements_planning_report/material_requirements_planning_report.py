@@ -1123,6 +1123,11 @@ class MaterialRequirementsPlanningReport:
 				"width": 90,
 			},
 			{
+				"fieldname": "mr_ordered_qty",
+				"label": _("Planned Material Request"),
+				"fieldtype": "Float",
+			},
+			{
 				"fieldname": "po_ordered_qty",
 				"label": _("Planned Purchase Order"),
 				"fieldtype": "Float",
@@ -1130,11 +1135,6 @@ class MaterialRequirementsPlanningReport:
 			{
 				"fieldname": "wo_ordered_qty",
 				"label": _("Planned Work Order"),
-				"fieldtype": "Float",
-			},
-			{
-				"fieldname": "mr_ordered_qty",
-				"label": _("Planned Material Request"),
 				"fieldtype": "Float",
 			},
 			{
