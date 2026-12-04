@@ -365,7 +365,10 @@ class MaterialRequirementsPlanningReport:
 			demand_supply_data = chart_data[delivery_date]
 			demand_supply_data.demand += math.ceil(flt(row.planned_qty, self.qty_precision))
 			demand_supply_data.supply += (
-				flt(row.in_hand_qty) + flt(row.po_ordered_qty) + flt(row.wo_ordered_qty)
+				flt(row.in_hand_qty)
+				+ flt(row.po_ordered_qty)
+				+ flt(row.wo_ordered_qty)
+				+ flt(row.mr_ordered_qty)
 			)
 
 		demand_data = []
@@ -434,7 +437,10 @@ class MaterialRequirementsPlanningReport:
 					demand_supply_data = chart_data[row.from_date]
 					demand_supply_data.demand += math.ceil(flt(d.planned_qty, self.qty_precision))
 					demand_supply_data.supply += (
-						flt(d.in_hand_qty) + flt(d.po_ordered_qty) + flt(d.wo_ordered_qty)
+						flt(d.in_hand_qty)
+						+ flt(d.po_ordered_qty)
+						+ flt(d.wo_ordered_qty)
+						+ flt(d.mr_ordered_qty)
 					)
 
 		demand_data = []
@@ -614,6 +620,7 @@ class MaterialRequirementsPlanningReport:
 			indented_qty = flt(bin_details.get("indented_qty"))
 			if indented_qty > 0:
 				covered_qty = cover_demand(row, indented_qty)
+				row.mr_ordered_qty = flt(row.mr_ordered_qty) + covered_qty
 				bin_details["indented_qty"] = indented_qty - covered_qty
 
 	def add_po_details(self, row):
@@ -628,6 +635,7 @@ class MaterialRequirementsPlanningReport:
 		row.demand_parts.sort(key=lambda part: part[0])
 		row.required_qty = flt(row.planned_qty)
 		row.in_hand_qty = 0.0
+		row.mr_ordered_qty = 0.0
 
 		self.reserve_safety_stock(row)
 		self.add_bin_details(row)
@@ -1122,6 +1130,11 @@ class MaterialRequirementsPlanningReport:
 			{
 				"fieldname": "wo_ordered_qty",
 				"label": _("Planned Work Order"),
+				"fieldtype": "Float",
+			},
+			{
+				"fieldname": "mr_ordered_qty",
+				"label": _("Planned Material Request"),
 				"fieldtype": "Float",
 			},
 			{

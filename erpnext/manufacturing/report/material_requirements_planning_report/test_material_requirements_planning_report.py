@@ -1063,6 +1063,7 @@ class TestMaterialRequirementsPlanningReport(ERPNextTestSuite):
 		)
 
 		rows = get_mrp_rows(frappe.get_doc("Master Production Schedule", plan.mps))
+		self.assertEqual(rows[plan.rm_item].mr_ordered_qty, 4)
 		self.assertEqual(rows[plan.rm_item].required_qty, 6)
 
 	def test_manufacture_material_request_does_not_zero_bom_explosion(self):
@@ -1078,6 +1079,7 @@ class TestMaterialRequirementsPlanningReport(ERPNextTestSuite):
 		)
 
 		rows = get_mrp_rows(frappe.get_doc("Master Production Schedule", plan.mps))
+		self.assertEqual(rows[plan.fg_item].mr_ordered_qty, 10)
 		self.assertEqual(rows[plan.fg_item].required_qty, 0)
 		self.assertEqual(rows[plan.rm_item].planned_qty, 20)
 		self.assertEqual(rows[plan.rm_item].required_qty, 20)
@@ -1127,6 +1129,7 @@ def make_chart_row(delivery_date, planned_qty=1):
 			"in_hand_qty": 0,
 			"po_ordered_qty": 0,
 			"wo_ordered_qty": 0,
+			"mr_ordered_qty": 0,
 		}
 	)
 
